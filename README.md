@@ -20,7 +20,6 @@ keyboard and assistive-technology support ships in the production Blazor app.
 1. Create a repo named `ahkflow-design-system` and push the contents of this folder to its root.
 2. Repo → **Settings** → **Pages** → Source: **Deploy from a branch**, branch `main`, folder `/ (root)`.
 3. Wait ~1 minute. The site appears at `https://s205109.github.io/ahkflow-design-system/`.
-4. Replace `s205109` in the links above with your GitHub username.
 
 GitHub cannot render HTML inline in the repo file view — it strips scripts and styles. Pages is
 what makes these pages viewable.
@@ -37,4 +36,8 @@ Regenerate with the `super_inline_html` bundler from the live design-system proj
 | `DESIGN.md` | straight copy |
 
 Re-export `web-app.html` whenever `AppShell.jsx`, a surface, or a token file changes — the bundle
-embeds a compiled `_ds_bundle.js` snapshot and goes stale otherwise.
+embeds a compiled `components/bundle.js` snapshot and goes stale otherwise.
+
+After a re-export, remove the `<link rel="manifest">` line from the template inside `web-app.html`.
+The bundler keeps its path from `ui_kits/web_app/index.html`, and from the export that path leads
+nowhere.
